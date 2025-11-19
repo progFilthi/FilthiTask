@@ -24,6 +24,6 @@ public interface ITaskMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    void updateFromDto(CreateTaskDto dto, @MappingTarget Long task);
+    void updateFromDto(CreateTaskDto dto, @MappingTarget Task task);
 
 }

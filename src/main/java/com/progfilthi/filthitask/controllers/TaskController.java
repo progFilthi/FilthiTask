@@ -34,10 +34,17 @@ public class TaskController {
 
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<TaskResponseDto> getTaskById(@PathVariable Long id){
+        TaskResponseDto response = taskService.getTaskById(id);
+        return ResponseEntity.ok(response);
+    }
+
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateTask(@PathVariable Long id, @Valid @RequestBody CreateTaskDto dto){
-        taskService.updateTask(dto, id);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<TaskResponseDto> updateTask(@Valid @RequestBody CreateTaskDto dto,
+                                                      @PathVariable Long id){
+        TaskResponseDto response = taskService.updateTask(dto, id);
+        return ResponseEntity.ok().body(response);
     }
 
 
